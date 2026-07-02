@@ -1,0 +1,50 @@
+# Application Configuration
+app:
+  name: "redrob-ai-ranker"
+  env: "development"
+  debug: true
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  file: "logs/app.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# System Limits & Scalability
+system:
+  max_workers: 4
+  batch_size: 1000
+  timeout_seconds: 30
+
+# ── Ranking Engine Configuration ─────────────────────────────────────────────
+# Defines feature weights used by ScoreAggregator.
+weights:
+  normalized_experience: 0.25
+  normalized_tenure: 0.10
+  skill_density: 0.25
+  skill_assessment_ratio: 0.05
+  availability_score: 0.10
+  interview_attendance_rate: 0.15
+  engagement_recency: 0.10
+
+# Blend ratios: final_score = (feature_score * feature_weight) + (semantic_score * semantic_weight)
+semantic_weight: 0.60
+feature_weight: 0.40
+
+# Score modifiers applied after baseline aggregation
+penalties:
+  career_gap: -5.0
+  low_attendance: -10.0
+
+bonuses:
+  top_tier_education: 5.0
+  active_job_seeker: 2.0
+
+# Hard qualification thresholds
+thresholds:
+  minimum_confidence: 0.3
+  minimum_score_to_qualify: 50.0
+
+# Semantic embedding provider
+semantic:
+  provider: "dummy"

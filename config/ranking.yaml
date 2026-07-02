@@ -1,0 +1,28 @@
+# Ranking Engine Configuration
+# Defines feature weights, penalties, bonuses, and thresholds.
+
+weights:
+  normalized_experience: 0.25
+  normalized_tenure: 0.10
+  skill_density: 0.25
+  skill_assessment_ratio: 0.05
+  availability_score: 0.10
+  interview_attendance_rate: 0.15
+  engagement_recency: 0.10
+
+# Note: Semantic similarity is scored separately and combined with the weighted feature score.
+# e.g., final_score = (feature_score * 0.4) + (semantic_similarity * 0.6)
+semantic_weight: 0.60
+feature_weight: 0.40
+
+penalties:
+  career_gap: -5.0
+  low_attendance: -10.0
+
+bonuses:
+  top_tier_education: 5.0
+  active_job_seeker: 2.0
+
+thresholds:
+  minimum_confidence: 0.3
+  minimum_score_to_qualify: 50.0

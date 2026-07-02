@@ -1,0 +1,41 @@
+# Taxonomy Configuration
+# Define broad categories and the specific keyword mappings to extract skills from JD text.
+
+skills:
+  - category: "Programming Languages"
+    keywords:
+      - "Python"
+      - "Java"
+      - "C++"
+      - "JavaScript"
+      - "TypeScript"
+      - "Go"
+      - "Rust"
+  
+  - category: "Databases"
+    keywords:
+      - "SQL"
+      - "PostgreSQL"
+      - "MySQL"
+      - "MongoDB"
+      - "Redis"
+      - "Cassandra"
+  
+  - category: "Cloud & DevOps"
+    keywords:
+      - "AWS"
+      - "Azure"
+      - "GCP"
+      - "Docker"
+      - "Kubernetes"
+      - "Terraform"
+      - "CI/CD"
+      
+  - category: "AI & Machine Learning"
+    keywords:
+      - "Machine Learning"
+      - "Deep Learning"
+      - "NLP"
+      - "TensorFlow"
+      - "PyTorch"
+      - "Scikit-Learn"
